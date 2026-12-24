@@ -16,9 +16,13 @@
   - `timezone: ^0.11.2`
 - Verified `flutter analyze` (No issues found!) and `flutter test` (All tests passed!)
 - Initialized git repository and committed initial setup
+- Phase 1: Added SQLite/data generator for 2027–2030, generated 365 `data/golden_2027.csv` rows, and bundled `app/assets/calendar.db`
+- Verified all 13 2027 month starts against the engine
+- Verified worst 2027 printed-prayer differences: Fajr 0, sunrise 1, Dhuhr 1, Maghrib 0 minutes
+- Verified 51 database month rows and 71 bundled seed events
+- Verified Flutter dependencies, analysis, and widget test suite
 
 ## Next
-- Phase 1: Extract all 365 days from `2027.pdf` into `data/golden_2027.csv`, visually check first/last day of each month, and build `calendar.db` for 2027–2030
 - Phase 2: Choose SQLite package (`drift` or `sqlite3`), implement pure Dart resolver in `app/lib/core/` (TDD), override merge, and Ed25519 signature check
 - Later (Phase 6): Add Firebase packages (`firebase_core`, `firebase_messaging`) once Firebase project is created
 

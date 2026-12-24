@@ -1,4 +1,8 @@
-from datetime import date
+from datetime import date, timedelta
+import csv
+import sqlite3
+from pathlib import Path
+
 from engine import next_month_start, prayer_times, crescent_q
 
 STARTS = """2026-12-11 2027-01-10 2027-02-09 2027-03-10 2027-04-09 2027-05-08 2027-06-06
@@ -29,3 +33,39 @@ for line in S.split("\n"):
     for k, w in zip(got, v):
         worst[k] = max(worst.get(k, 0), abs(mins(got[k]) - mins(w)))
 print("worst minutes", worst)
+assert max(worst.values()) <= 2
+
+
+def test_golden_2027_has_every_day():
+    root = Path(__file__).resolve().parents[2]
+    golden = root / "data" / "golden_2027.csv"
+    assert golden.exists()
+    with golden.open("r", encoding="utf-8", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    assert len(rows) == 365
+    dates = [date.fromisoformat(row["g_date"]) for row in rows]
+    assert dates == [date(2027, 1, 1) + timedelta(days=i) for i in range(365)]
+
+
+def test_month_lengths_and_database_ranges():
+    root = Path(__file__).resolve().parents[2]
+    database = root / "data" / "calendar.db"
+    assert database.exists()
+    with sqlite3.connect(database) as connection:
+        months = connection.execute(
+            "SELECT h_year, h_month, g_start FROM month "
+            "WHERE profile_id = 'naked_eye_bh' "
+            "ORDER BY g_start"
+        ).fetchall()
+    assert len(months) >= 47
+    assert months[0][2] == "2026-12-11"
+    assert date.fromisoformat(months[-1][2]) <= date(2031, 1, 31)
+    for current, following in zip(months, months[1:]):
+        length = (date.fromisoformat(following[2]) - date.fromisoformat(current[2])).days
+        assert length in (29, 30), (current, following, length)
+
+
+if __name__ == "__main__":
+    test_golden_2027_has_every_day()
+    test_month_lengths_and_database_ranges()
+    print("golden and database: OK")
