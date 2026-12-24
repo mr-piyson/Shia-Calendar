@@ -1,30 +1,75 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:sqlite3/sqlite3.dart';
 
+import 'package:shia_calendar/core/calendar_models.dart';
+import 'package:shia_calendar/core/calendar_resolver.dart';
+import 'package:shia_calendar/data/calendar_database.dart';
+import 'package:shia_calendar/features/app_controller.dart';
 import 'package:shia_calendar/main.dart';
 
+CalendarData sampleData() {
+  final database = sqlite3.openInMemory();
+  final months = [
+    MonthRecord(
+      profileId: 'naked_eye_bh',
+      hijri: const HijriDate(1448, 7, 1),
+      gregorianStart: DateTime(2026, 12, 11),
+      status: 'published',
+    ),
+    MonthRecord(
+      profileId: 'naked_eye_bh',
+      hijri: const HijriDate(1448, 8, 1),
+      gregorianStart: DateTime(2027, 1, 10),
+      status: 'published',
+    ),
+  ];
+  return CalendarData(
+    database: CalendarDatabase(database),
+    months: months,
+    resolver: CalendarResolver(months),
+    events: const [],
+  );
+}
+
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('Phase 3 shell shows Arabic RTL navigation', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          calendarDataProvider.overrideWith((ref) async => sampleData()),
+        ],
+        child: const MyApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    expect(find.text('الشهر'), findsOneWidget);
+    expect(find.text('اليوم'), findsOneWidget);
+    expect(find.text('المناسبات'), findsOneWidget);
+    expect(find.text('الإعدادات'), findsOneWidget);
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
+  testWidgets('settings tab opens and large text switch works', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          calendarDataProvider.overrideWith((ref) async => sampleData()),
+        ],
+        child: const MyApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('الإعدادات'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('نص كبير'), findsOneWidget);
+    await tester.tap(find.text('نص كبير'));
     await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
   });
 }

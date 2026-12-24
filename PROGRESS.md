@@ -24,9 +24,12 @@
 - Phase 2: Implemented pure Gregorian/Hijri resolver, 29/30-day month resolution, event/night logic, Quds Day, today/night behavior, override merge, Ed25519 override verification, bundled SQLite repository, and separate announcement override storage
 - Added Phase 2 unit coverage for all 365 generated 2027 dates, year rollover, month changes, Quds Day, night-before events, override rejection, and announced month recalculation
 - Verified full Flutter suite: 10 tests passed; `flutter analyze`: no issues
+- Phase 3: Replaced the scaffold with an Arabic RTL month/day/events/settings shell, dark mode, large text, language direction, semantic labels, searchable events, prayer-times day view, and Riverpod app state
+- Verified full Flutter suite: 11 tests passed; `flutter analyze`: no issues
+- UI golden tests and 2 GB Android performance budgets remain pending because Android SDK and a physical target device are unavailable
 
 ## Next
-- Phase 3: Build month, day, events, settings UI with Arabic RTL, dark mode, large text, and accessibility
+- Phase 4: Implement the notification scheduler as a pure function, platform adapter, stable IDs, and 64-slot iOS queue
 - Later (Phase 6): Add Firebase packages (`firebase_core`, `firebase_messaging`) once Firebase project is created
 
 ## Blocked

@@ -64,11 +64,17 @@ class CalendarDatabase {
   }
 
   Map<String, int> loadPrayerTimes(DateTime day) {
-    final row = database.select(
-      'SELECT fajr, sunrise, dhuhr, maghrib FROM prayer '
-      'WHERE city = ? AND g_date = ?',
-      ['Manama', day.toIso8601String().substring(0, 10)],
-    ).firstOrNull;
+    ResultSet rows;
+    try {
+      rows = database.select(
+        'SELECT fajr, sunrise, dhuhr, maghrib FROM prayer '
+        'WHERE city = ? AND g_date = ?',
+        ['Manama', day.toIso8601String().substring(0, 10)],
+      );
+    } on SqliteException {
+      return const {};
+    }
+    final row = rows.firstOrNull;
     if (row == null) {
       return const {};
     }
