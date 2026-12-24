@@ -12,6 +12,7 @@ import 'features/month/month_page.dart';
 import 'features/settings/settings_page.dart';
 import 'services/notification_adapter.dart';
 import 'services/notification_scheduler.dart';
+import 'services/widget_snapshot_writer.dart';
 
 void main() {
   runApp(const ProviderScope(child: MyApp()));
@@ -97,6 +98,7 @@ class _CalendarShellState extends ConsumerState<CalendarShell> {
     super.initState();
     ref.read(appSettingsProvider.notifier).load();
     _initializeNotifications();
+    _initializeWidgetSnapshot();
     final now = DateTime.now();
     monthIndex = 0;
     for (var i = 0; i < widget.calendar.months.length; i++) {
@@ -158,6 +160,15 @@ class _CalendarShellState extends ConsumerState<CalendarShell> {
       prayerTimes: prayerTimes,
       events: widget.calendar.events,
       months: widget.calendar.months,
+    );
+  }
+
+  Future<void> _initializeWidgetSnapshot() async {
+    await const WidgetSnapshotWriter().write(
+      now: DateTime.now(),
+      database: widget.calendar.database,
+      resolver: widget.calendar.resolver,
+      events: widget.calendar.events,
     );
   }
 

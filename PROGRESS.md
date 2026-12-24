@@ -31,9 +31,13 @@
 - Added notification scheduler tests for stable IDs, night-before timing, iOS queue caps, and past-prayer filtering
 - Verified full Flutter suite: 15 tests passed; `flutter analyze`: no issues
 - Real Android reboot/exact-alarm testing and iOS device scheduling remain blocked by missing Android Studio, Android SDK, Xcode, and physical devices
+- Phase 5: Added a pure 30-day widget snapshot, home_widget app-group bridge, Android RemoteViews provider and layout, Android midnight/boot/time-change refresh, exact/inexact alarm fallback, iOS app-group entitlement, and registered WidgetKit source/timeline target
+- Added widget snapshot JSON, stale-data, and 30-day entry tests
+- Verified full Flutter suite: 18 tests passed; `flutter analyze`: no issues
+- Native Android/iOS build and 48-hour closed-app widget validation remain blocked because Android SDK and Xcode/device environments are unavailable
 
 ## Next
-- Phase 5: Build snapshot writer, Android widget provider, and iOS WidgetKit extension
+- Phase 6: Add CDN sync, signed overrides, push topic, admin signing tool, CI, privacy policy, store listings, and beta flow
 - Later (Phase 6): Add Firebase packages (`firebase_core`, `firebase_messaging`) once Firebase project is created
 
 ## Blocked

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="12dp"
+    android:background="#FF1D1B20">
+
+    <TextView
+        android:id="@+id/widget_hijri"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="تقويم شيعة"
+        android:textColor="#FFFFFFFF"
+        android:textSize="18sp"
+        android:textDirection="rtl" />
+
+    <TextView
+        android:id="@+id/widget_gregorian"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text=""
+        android:textColor="#FFE8E1E7"
+        android:textSize="14sp" />
+
+    <TextView
+        android:id="@+id/widget_next_prayer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="افتح التطبيق للتحديث"
+        android:textColor="#FFFFFFFF"
+        android:textSize="15sp"
+        android:textDirection="rtl" />
+
+    <TextView
+        android:id="@+id/widget_event"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text=""
+        android:textColor="#FFE8E1E7"
+        android:textSize="13sp"
+        android:textDirection="rtl" />
+</LinearLayout>
