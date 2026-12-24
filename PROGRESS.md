@@ -21,9 +21,12 @@
 - Verified worst 2027 printed-prayer differences: Fajr 0, sunrise 1, Dhuhr 1, Maghrib 0 minutes
 - Verified 51 database month rows and 71 bundled seed events
 - Verified Flutter dependencies, analysis, and widget test suite
+- Phase 2: Implemented pure Gregorian/Hijri resolver, 29/30-day month resolution, event/night logic, Quds Day, today/night behavior, override merge, Ed25519 override verification, bundled SQLite repository, and separate announcement override storage
+- Added Phase 2 unit coverage for all 365 generated 2027 dates, year rollover, month changes, Quds Day, night-before events, override rejection, and announced month recalculation
+- Verified full Flutter suite: 10 tests passed; `flutter analyze`: no issues
 
 ## Next
-- Phase 2: Choose SQLite package (`drift` or `sqlite3`), implement pure Dart resolver in `app/lib/core/` (TDD), override merge, and Ed25519 signature check
+- Phase 3: Build month, day, events, settings UI with Arabic RTL, dark mode, large text, and accessibility
 - Later (Phase 6): Add Firebase packages (`firebase_core`, `firebase_messaging`) once Firebase project is created
 
 ## Blocked
