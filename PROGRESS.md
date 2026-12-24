@@ -18,12 +18,11 @@
 - Initialized git repository and committed initial setup
 
 ## Next
-- Phase 1: Add `2027.pdf`, extract all 365 days into `data/golden_2027.csv`, and build `calendar.db` for 2027–2030
+- Phase 1: Extract all 365 days from `2027.pdf` into `data/golden_2027.csv`, visually check first/last day of each month, and build `calendar.db` for 2027–2030
 - Phase 2: Choose SQLite package (`drift` or `sqlite3`), implement pure Dart resolver in `app/lib/core/` (TDD), override merge, and Ed25519 signature check
 - Later (Phase 6): Add Firebase packages (`firebase_core`, `firebase_messaging`) once Firebase project is created
 
 ## Blocked
-- `2027.pdf` is not yet in the workspace (needed for Phase 1 `data/golden_2027.csv` extraction)
 - Android Studio / Android SDK not installed yet (needed to build/run Android APKs and bundles)
 - Xcode / macOS required for iOS WidgetKit and iOS builds
 - Owner confirmation still needed on `OPEN_QUESTIONS.md` (including final app name/org ID before release)
