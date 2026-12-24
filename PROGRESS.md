@@ -35,6 +35,11 @@
 - Added widget snapshot JSON, stale-data, and 30-day entry tests
 - Verified full Flutter suite: 18 tests passed; `flutter analyze`: no issues
 - Native Android/iOS build and 48-hour closed-app widget validation remain blocked because Android SDK and Xcode/device environments are unavailable
+- Phase 6: Added signed CDN override download service, offline override store integration, app startup sync hooks, manual settings sync, Ed25519 admin signing tool, example override, privacy/store drafts, push-topic setup, and GitHub Actions CI
+- Added override-sync HTTP and Ed25519 signing tests
+- Verified Flutter suite: 21 tests passed; `flutter analyze`: no issues
+- Verified signing tool test: 1 test passed
+- Store publishing, Firebase setup, CDN signing key distribution, developer accounts, signing keys, and real beta distribution remain explicitly blocked on owner access
 
 ## Next
 - Phase 6: Add CDN sync, signed overrides, push topic, admin signing tool, CI, privacy policy, store listings, and beta flow

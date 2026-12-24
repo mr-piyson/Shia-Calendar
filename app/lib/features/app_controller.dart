@@ -1,10 +1,14 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'dart:convert';
 
 import '../core/calendar_models.dart';
 import '../core/calendar_resolver.dart';
 import '../core/calendar_events.dart';
 import '../data/calendar_database.dart';
+import '../data/override_store.dart';
+import '../data/sync_override_service.dart';
+import '../core/override_merge.dart';
 
 class CalendarData {
   const CalendarData({
@@ -23,7 +27,44 @@ class CalendarData {
 final calendarDataProvider = FutureProvider<CalendarData>((ref) async {
   final database = await CalendarDatabase.openBundled();
   ref.onDispose(database.close);
-  final months = database.loadMonths();
+  var months = database.loadMonths();
+
+  const overridesUrl = String.fromEnvironment('OVERRIDES_URL');
+  const overridesPublicKey =
+      String.fromEnvironment('OVERRIDES_PUBLIC_KEY');
+  if (overridesUrl.isNotEmpty && overridesPublicKey.isNotEmpty) {
+    final sync = SyncOverrideService(
+      url: overridesUrl,
+      publicKeyBase64: overridesPublicKey,
+    );
+    try {
+      await sync.sync();
+    } finally {
+      sync.close();
+    }
+  }
+
+  final overrideStore = await OverrideStore.open();
+  try {
+    final storedJson = overrideStore.json;
+    if (storedJson != null) {
+      final decoded = jsonDecode(storedJson);
+      if (decoded is Map) {
+        final merged = const OverrideMerge().mergeMonths(
+          months,
+          Map<String, dynamic>.from(decoded),
+        );
+        if (merged != null) {
+          months = merged;
+        }
+      }
+    }
+  } catch (_) {
+    // A local override database must never prevent the bundled calendar
+    // from loading.
+  } finally {
+    overrideStore.close();
+  }
   return CalendarData(
     database: database,
     months: months,

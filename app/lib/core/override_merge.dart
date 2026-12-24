@@ -133,8 +133,14 @@ class OverrideMerge {
 
     final unsigned = Map<String, dynamic>.from(document)..remove('signature');
     final canonical = _canonicalJson(unsigned);
-    final publicKeyBytes = base64Decode(publicKeyBase64);
-    final signatureBytes = base64Decode(signatureText);
+    List<int> publicKeyBytes;
+    List<int> signatureBytes;
+    try {
+      publicKeyBytes = base64Decode(publicKeyBase64);
+      signatureBytes = base64Decode(signatureText);
+    } on FormatException {
+      return const OverrideMergeResult.rejected('Invalid signature encoding');
+    }
     if (publicKeyBytes.length != 32 || signatureBytes.length != 64) {
       return const OverrideMergeResult.rejected('Invalid signature encoding');
     }
