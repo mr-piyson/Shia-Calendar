@@ -1,0 +1,29 @@
+# Progress
+
+## Done
+- Reviewed `shia-calendar-agent-plan.md`
+- Installed Flutter stable SDK **3.50.4** (Dart **3.14.4**) at `C:\src\flutter` and added `C:\src\flutter\bin` to User `PATH`
+- Created `OPEN_QUESTIONS.md` and `.gitignore`
+- Scaffolded `tools/generator/engine.py`, `tools/generator/test_engine.py`, `tools/generator/requirements.txt`, and `data/events_seed.psv`
+- Created Python 3.12 virtual environment (`tools/generator/.venv`) via `uv` and installed `ephem==4.2.1`
+- Verified `tools/generator/test_engine.py`: all 13 month starts `OK`, worst prayer time diff `{'fajr': 0, 'sunrise': 1, 'dhuhr': 1, 'maghrib': 0}` minutes
+- Created Flutter project under `app/` (`--platforms=android,ios --project-name shia_calendar --org bh.shiacalendar`)
+- Created planned `app/lib/` directories: `core/`, `data/`, `features/{month,day,events,settings}/`, `services/`
+- Installed and pinned core packages in `app/pubspec.yaml` and `app/pubspec.lock`:
+  - `flutter_riverpod: ^3.5.0`
+  - `home_widget: ^0.11.0`
+  - `flutter_local_notifications: ^23.2.0`
+  - `timezone: ^0.11.2`
+- Verified `flutter analyze` (No issues found!) and `flutter test` (All tests passed!)
+- Initialized git repository and committed initial setup
+
+## Next
+- Phase 1: Add `2027.pdf`, extract all 365 days into `data/golden_2027.csv`, and build `calendar.db` for 2027–2030
+- Phase 2: Choose SQLite package (`drift` or `sqlite3`), implement pure Dart resolver in `app/lib/core/` (TDD), override merge, and Ed25519 signature check
+- Later (Phase 6): Add Firebase packages (`firebase_core`, `firebase_messaging`) once Firebase project is created
+
+## Blocked
+- `2027.pdf` is not yet in the workspace (needed for Phase 1 `data/golden_2027.csv` extraction)
+- Android Studio / Android SDK not installed yet (needed to build/run Android APKs and bundles)
+- Xcode / macOS required for iOS WidgetKit and iOS builds
+- Owner confirmation still needed on `OPEN_QUESTIONS.md` (including final app name/org ID before release)
