@@ -27,9 +27,13 @@
 - Phase 3: Replaced the scaffold with an Arabic RTL month/day/events/settings shell, dark mode, large text, language direction, semantic labels, searchable events, prayer-times day view, and Riverpod app state
 - Verified full Flutter suite: 11 tests passed; `flutter analyze`: no issues
 - UI golden tests and 2 GB Android performance budgets remain pending because Android SDK and a physical target device are unavailable
+- Phase 4: Added a pure notification queue scheduler, stable notification IDs, iOS 64-entry queueing with 54 prayer/10 event reservation, night-before scheduling, Android/iOS permission and platform adapter, Bahrain timezone scheduling, settings, and app-open rescheduling
+- Added notification scheduler tests for stable IDs, night-before timing, iOS queue caps, and past-prayer filtering
+- Verified full Flutter suite: 15 tests passed; `flutter analyze`: no issues
+- Real Android reboot/exact-alarm testing and iOS device scheduling remain blocked by missing Android Studio, Android SDK, Xcode, and physical devices
 
 ## Next
-- Phase 4: Implement the notification scheduler as a pure function, platform adapter, stable IDs, and 64-slot iOS queue
+- Phase 5: Build snapshot writer, Android widget provider, and iOS WidgetKit extension
 - Later (Phase 6): Add Firebase packages (`firebase_core`, `firebase_messaging`) once Firebase project is created
 
 ## Blocked

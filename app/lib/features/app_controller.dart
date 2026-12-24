@@ -37,21 +37,48 @@ class AppSettings {
     this.darkMode = false,
     this.largeText = false,
     this.arabic = true,
+    this.notificationsEnabled = true,
+    this.prayersEnabled = true,
+    this.eventsEnabled = true,
+    this.nightEventsEnabled = true,
+    this.eventLeadMinutes = 30,
+    this.quietMartyrdomTone = true,
   });
 
   final bool darkMode;
   final bool largeText;
   final bool arabic;
+  final bool notificationsEnabled;
+  final bool prayersEnabled;
+  final bool eventsEnabled;
+  final bool nightEventsEnabled;
+  final int eventLeadMinutes;
+  final bool quietMartyrdomTone;
 
   AppSettings copyWith({
     bool? darkMode,
     bool? largeText,
     bool? arabic,
+    bool? notificationsEnabled,
+    bool? prayersEnabled,
+    bool? eventsEnabled,
+    bool? nightEventsEnabled,
+    int? eventLeadMinutes,
+    bool? quietMartyrdomTone,
   }) {
     return AppSettings(
       darkMode: darkMode ?? this.darkMode,
       largeText: largeText ?? this.largeText,
       arabic: arabic ?? this.arabic,
+      notificationsEnabled:
+          notificationsEnabled ?? this.notificationsEnabled,
+      prayersEnabled: prayersEnabled ?? this.prayersEnabled,
+      eventsEnabled: eventsEnabled ?? this.eventsEnabled,
+      nightEventsEnabled:
+          nightEventsEnabled ?? this.nightEventsEnabled,
+      eventLeadMinutes: eventLeadMinutes ?? this.eventLeadMinutes,
+      quietMartyrdomTone:
+          quietMartyrdomTone ?? this.quietMartyrdomTone,
     );
   }
 }
@@ -71,6 +98,16 @@ class AppSettingsNotifier extends Notifier<AppSettings> {
       darkMode: preferences.getBool('dark_mode') ?? false,
       largeText: preferences.getBool('large_text') ?? false,
       arabic: preferences.getBool('arabic') ?? true,
+      notificationsEnabled:
+          preferences.getBool('notifications_enabled') ?? true,
+      prayersEnabled: preferences.getBool('prayers_enabled') ?? true,
+      eventsEnabled: preferences.getBool('events_enabled') ?? true,
+      nightEventsEnabled:
+          preferences.getBool('night_events_enabled') ?? true,
+      eventLeadMinutes:
+          preferences.getInt('event_lead_minutes') ?? 30,
+      quietMartyrdomTone:
+          preferences.getBool('quiet_martyrdom_tone') ?? true,
     );
   }
 
@@ -92,6 +129,54 @@ class AppSettingsNotifier extends Notifier<AppSettings> {
     state = state.copyWith(arabic: value);
     try {
       (await SharedPreferences.getInstance()).setBool('arabic', value);
+    } catch (_) {}
+  }
+
+  Future<void> setNotificationsEnabled(bool value) async {
+    state = state.copyWith(notificationsEnabled: value);
+    try {
+      (await SharedPreferences.getInstance())
+          .setBool('notifications_enabled', value);
+    } catch (_) {}
+  }
+
+  Future<void> setPrayersEnabled(bool value) async {
+    state = state.copyWith(prayersEnabled: value);
+    try {
+      (await SharedPreferences.getInstance())
+          .setBool('prayers_enabled', value);
+    } catch (_) {}
+  }
+
+  Future<void> setEventsEnabled(bool value) async {
+    state = state.copyWith(eventsEnabled: value);
+    try {
+      (await SharedPreferences.getInstance())
+          .setBool('events_enabled', value);
+    } catch (_) {}
+  }
+
+  Future<void> setNightEventsEnabled(bool value) async {
+    state = state.copyWith(nightEventsEnabled: value);
+    try {
+      (await SharedPreferences.getInstance())
+          .setBool('night_events_enabled', value);
+    } catch (_) {}
+  }
+
+  Future<void> setEventLeadMinutes(int value) async {
+    state = state.copyWith(eventLeadMinutes: value);
+    try {
+      (await SharedPreferences.getInstance())
+          .setInt('event_lead_minutes', value);
+    } catch (_) {}
+  }
+
+  Future<void> setQuietMartyrdomTone(bool value) async {
+    state = state.copyWith(quietMartyrdomTone: value);
+    try {
+      (await SharedPreferences.getInstance())
+          .setBool('quiet_martyrdom_tone', value);
     } catch (_) {}
   }
 }

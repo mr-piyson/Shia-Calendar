@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -7,6 +10,8 @@ import 'features/day/day_page.dart';
 import 'features/events/events_page.dart';
 import 'features/month/month_page.dart';
 import 'features/settings/settings_page.dart';
+import 'services/notification_adapter.dart';
+import 'services/notification_scheduler.dart';
 
 void main() {
   runApp(const ProviderScope(child: MyApp()));
@@ -91,6 +96,7 @@ class _CalendarShellState extends ConsumerState<CalendarShell> {
   void initState() {
     super.initState();
     ref.read(appSettingsProvider.notifier).load();
+    _initializeNotifications();
     final now = DateTime.now();
     monthIndex = 0;
     for (var i = 0; i < widget.calendar.months.length; i++) {
@@ -115,6 +121,44 @@ class _CalendarShellState extends ConsumerState<CalendarShell> {
         ) ??
         widget.calendar.months[monthIndex].gregorianStart;
     monthController = PageController(initialPage: monthIndex);
+  }
+
+  Future<void> _initializeNotifications() async {
+    if (!kIsWeb && !Platform.isAndroid && !Platform.isIOS) {
+      return;
+    }
+    final settings = ref.read(appSettingsProvider);
+    if (!settings.notificationsEnabled) {
+      return;
+    }
+    final adapter = NotificationAdapter();
+    await adapter.requestPermissions();
+
+    final prayerTimes = <DateTime, Map<String, int>>{};
+    final now = DateTime.now();
+    for (var dayOffset = -7; dayOffset <= 45; dayOffset++) {
+      final day = DateTime(now.year, now.month, now.day)
+          .add(Duration(days: dayOffset));
+      final times = widget.calendar.database.loadPrayerTimes(day);
+      if (times.isNotEmpty) {
+        prayerTimes[day] = times;
+      }
+    }
+    await adapter.reschedule(
+      now: now,
+      settings: NotificationSettings(
+        fajr: settings.prayersEnabled,
+        sunrise: settings.prayersEnabled,
+        dhuhr: settings.prayersEnabled,
+        maghrib: settings.prayersEnabled,
+        events: settings.eventsEnabled,
+        nightEvents: settings.nightEventsEnabled,
+        eventLeadMinutes: settings.eventLeadMinutes,
+      ),
+      prayerTimes: prayerTimes,
+      events: widget.calendar.events,
+      months: widget.calendar.months,
+    );
   }
 
   @override

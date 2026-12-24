@@ -44,10 +44,67 @@ class SettingsPage extends ConsumerWidget {
             ),
           ),
           const Divider(),
-          const ListTile(
-            leading: Icon(Icons.notifications_outlined),
-            title: Text('التنبيهات'),
-            subtitle: Text('ستتوفر جدولة التنبيهات في المرحلة التالية'),
+          Semantics(
+            label: 'تفعيل التنبيهات',
+            child: SwitchListTile(
+              secondary: const Icon(Icons.notifications_outlined),
+              title: const Text('التنبيهات'),
+              subtitle: const Text('الصلاة والمناسبات والليالي'),
+              value: settings.notificationsEnabled,
+              onChanged: controller.setNotificationsEnabled,
+            ),
+          ),
+          SwitchListTile(
+            secondary: const Icon(Icons.access_time),
+            title: const Text('تنبيهات الصلاة'),
+            value: settings.prayersEnabled,
+            onChanged: settings.notificationsEnabled
+                ? controller.setPrayersEnabled
+                : null,
+          ),
+          SwitchListTile(
+            secondary: const Icon(Icons.event_outlined),
+            title: const Text('تنبيهات المناسبات'),
+            value: settings.eventsEnabled,
+            onChanged: settings.notificationsEnabled
+                ? controller.setEventsEnabled
+                : null,
+          ),
+          SwitchListTile(
+            secondary: const Icon(Icons.nights_stay_outlined),
+            title: const Text('ليالي الاستحباب'),
+            value: settings.nightEventsEnabled,
+            onChanged: settings.notificationsEnabled
+                ? controller.setNightEventsEnabled
+                : null,
+          ),
+          ListTile(
+            leading: const Icon(Icons.timer_outlined),
+            title: const Text('التنبيه قبل المناسبة'),
+            trailing: DropdownButton<int>(
+              value: settings.eventLeadMinutes,
+              items: const [
+                DropdownMenuItem(value: 0, child: Text('في الموعد')),
+                DropdownMenuItem(value: 15, child: Text('15 دقيقة')),
+                DropdownMenuItem(value: 30, child: Text('30 دقيقة')),
+                DropdownMenuItem(value: 60, child: Text('ساعة')),
+              ],
+              onChanged: settings.notificationsEnabled
+                  ? (value) {
+                      if (value != null) {
+                        controller.setEventLeadMinutes(value);
+                      }
+                    }
+                  : null,
+            ),
+          ),
+          SwitchListTile(
+            secondary: const Icon(Icons.volume_off_outlined),
+            title: const Text('نغمة هادئة لأيام الاستشهاد'),
+            value: settings.quietMartyrdomTone,
+            onChanged: settings.notificationsEnabled
+                ? controller.setQuietMartyrdomTone
+                : null,
           ),
           const ListTile(
             leading: Icon(Icons.location_on_outlined),
